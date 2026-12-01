@@ -147,6 +147,9 @@ const TTSControl: React.FC<TTSControlProps> = ({ bookKey, gridInsets }) => {
           onTogglePlay={tts.handleTogglePlay}
           onBackward={tts.handleBackward}
           onForward={tts.handleForward}
+          onHighlight={
+            tts.getController()?.supportsPassageHighlight ? tts.handleHighlight : undefined
+          }
           loopState={tts.loopState}
           onToggleLoop={tts.handleToggleLoop}
           onGetLyricLoopRange={tts.handleGetLyricLoopRange}
@@ -154,6 +157,7 @@ const TTSControl: React.FC<TTSControlProps> = ({ bookKey, gridInsets }) => {
           onGetVoices={tts.handleGetVoices}
           onSetVoice={tts.handleSetVoice}
           onGetVoiceId={tts.handleGetVoiceId}
+          voiceId={tts.voiceId}
           onSelectTimeout={tts.handleSelectTimeout}
           onSeek={tts.handleSeekTo}
           onSeekPreview={tts.handleSeekPreview}
